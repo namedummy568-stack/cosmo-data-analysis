@@ -1,0 +1,34 @@
+name: Cosmology Data Analysis Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  data_processing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Simulate data validation
+        run: |
+          echo "Running data validation..."
+          # Simulate a failure for demonstration purposes
+          echo "Data validation failed: insufficient data points for statistical analysis"
+          exit 1 # This will cause the step to fail
+
+      - name: Simulate data analysis (skipped if validation fails)
+        if: success()
+        run: |
+          echo "Performing complex cosmological data analysis..."
+          sleep 10
+          echo "Analysis complete."
+
+      - name: Generate report (skipped if analysis fails)
+        if: success()
+        run: |
+          echo "Generating analysis report..."
+          echo "Report generated successfully."
